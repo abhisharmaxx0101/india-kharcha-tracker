@@ -5,12 +5,12 @@
   <div class="card">
     <p class="label">Ho Gaya</p>
     <p class="amount">Rs {{ doneTotal() }}</p>
-    <p class="dollars">$96.15</p>
+    <p class="dollars">${{ doneDollars().toFixed(2) }}</p>
   </div>
   <div class="card">
     <p class="label">Aane Wala</p>
     <p class="amount">Rs {{ comingTotal() }}</p>
-    <p class="dollars">$26.70</p>
+    <p class="dollars">${{ comingDollars().toFixed(2) }}</p>
   </div>
 </div>
 <div class="form">
