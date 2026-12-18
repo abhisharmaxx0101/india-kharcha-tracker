@@ -16,7 +16,7 @@
 <div class="form">
   <input type="text" placeholder="Kharcha ka naam" [(ngModel)]="expenseName">
   <input type="number" placeholder="Rakam (Rs)" [(ngModel)]="expenseAmount">
-  <button>Kharcha Jodo</button>
+  <button (click)="addExpense()">Kharcha Jodo</button>
 </div>
 <div class="list">
   @for (expense of expenses(); track expense.name) {

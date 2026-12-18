@@ -20,4 +20,16 @@ export class App {
     { name: 'Sunglasses organizer', amount: 187, status: 'Ho Gaya' },
     { name: 'Shoe rack', amount: 297, status: 'Aane Wala' },
   ]);
+
+  protected addExpense() {
+    if (!this.expenseName() || this.expenseAmount() <= 0) {
+      return;
+    }
+    this.expenses.update(list => [
+      ...list,
+      { name: this.expenseName(), amount: this.expenseAmount(), status: 'Aane Wala' },
+    ]);
+    this.expenseName.set('');
+    this.expenseAmount.set(0);
+  }
 }
