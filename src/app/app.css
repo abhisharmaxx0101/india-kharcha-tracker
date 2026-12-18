@@ -71,7 +71,7 @@ p {
 
 .row {
   display: grid;
-  grid-template-columns: 1fr auto auto;
+  grid-template-columns: 1fr auto auto auto;
   align-items: center;
   gap: 24px;
   padding: 16px 0;
@@ -104,4 +104,15 @@ p {
   border: 1px solid #d32f2f;
   border-radius: 8px;
   cursor: pointer;
+  min-width: 140px;
+}
+
+.toggle {
+  padding: 8px 14px;
+  background: white;
+  color: #1a56db;
+  border: 1px solid #1a56db;
+  border-radius: 8px;
+  cursor: pointer;
+  min-width: 140px;
 }
