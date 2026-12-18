@@ -48,4 +48,14 @@ export class App {
     this.expenseName.set('');
     this.expenseAmount.set(0);
   }
+
+  protected toggleStatus(name: string) {
+    this.expenses.update(list =>
+      list.map(e =>
+        e.name === name
+          ? { ...e, status: e.status === 'Ho Gaya' ? 'Aane Wala' : 'Ho Gaya' }
+          : e
+      )
+    );
+  }
 }

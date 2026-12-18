@@ -26,6 +26,9 @@
       <p class="status">{{ expense.status }}</p>
     </div>
     <p class="row-amount">Rs {{ expense.amount }}</p>
+    <button class="toggle" (click)="toggleStatus(expense.name)">
+      {{ expense.status === 'Ho Gaya' ? 'Aane Wala Karo' : 'Ho Gaya Karo' }}
+    </button>
     <button class="delete" (click)="deleteExpense(expense.name)">Delete</button>
   </div>
   }
