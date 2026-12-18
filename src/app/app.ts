@@ -1,4 +1,4 @@
-import { Component, signal } from '@angular/core';
+import { Component, signal, computed } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterOutlet } from '@angular/router';
 
@@ -10,8 +10,17 @@ import { RouterOutlet } from '@angular/router';
 })
 export class App {
   protected readonly title = 'India Kharcha Tracker';
-  protected readonly doneTotal = signal(8916);
-  protected readonly comingTotal = signal(2476);
+  protected readonly doneTotal = computed(() =>
+    this.expenses()
+      .filter(e => e.status === 'Ho Gaya')
+      .reduce((sum, e) => sum + e.amount, 0)
+  );
+
+  protected readonly comingTotal = computed(() =>
+    this.expenses()
+      .filter(e => e.status === 'Aane Wala')
+      .reduce((sum, e) => sum + e.amount, 0)
+  );
 
   protected readonly expenseName = signal('');
   protected readonly expenseAmount = signal(0);
