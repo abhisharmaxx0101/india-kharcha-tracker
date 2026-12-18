@@ -70,9 +70,10 @@ p {
 }
 
 .row {
-  display: flex;
-  justify-content: space-between;
+  display: grid;
+  grid-template-columns: 1fr auto auto;
   align-items: center;
+  gap: 24px;
   padding: 16px 0;
   border-bottom: 1px solid #eee;
   font-family: Arial, sans-serif;
@@ -94,4 +95,13 @@ p {
   color: #111;
   font-weight: bold;
   margin: 0;
+}
+
+.delete {
+  padding: 8px 14px;
+  background: white;
+  color: #d32f2f;
+  border: 1px solid #d32f2f;
+  border-radius: 8px;
+  cursor: pointer;
 }

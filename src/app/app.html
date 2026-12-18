@@ -26,6 +26,7 @@
       <p class="status">{{ expense.status }}</p>
     </div>
     <p class="row-amount">Rs {{ expense.amount }}</p>
+    <button class="delete" (click)="deleteExpense(expense.name)">Delete</button>
   </div>
   }
 </div>

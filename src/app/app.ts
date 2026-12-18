@@ -22,6 +22,10 @@ export class App {
       .reduce((sum, e) => sum + e.amount, 0)
   );
 
+  protected deleteExpense(name: string) {
+    this.expenses.update(list => list.filter(e => e.name !== name));
+  }
+
   protected readonly expenseName = signal('');
   protected readonly expenseAmount = signal(0);
 
