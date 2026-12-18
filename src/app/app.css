@@ -1,0 +1,41 @@
+h1 {
+  font-family: Arial, sans-serif;
+  margin-bottom: 4px;
+}
+
+p {
+  font-family: Arial, sans-serif;
+  color: #555;
+}
+
+.summary {
+  display: flex;
+  gap: 16px;
+  margin-top: 24px;
+  max-width: 700px;
+}
+
+.card {
+  flex: 1;
+  border: 1px solid #ddd;
+  border-radius: 12px;
+  padding: 20px;
+  font-family: Arial, sans-serif;
+}
+
+.label {
+  color: #666;
+  margin: 0;
+}
+
+.amount {
+  font-size: 32px;
+  font-weight: bold;
+  color: #111;
+  margin: 8px 0 4px;
+}
+
+.dollars {
+  color: #888;
+  margin: 0;
+}
