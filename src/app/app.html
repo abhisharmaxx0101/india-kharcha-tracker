@@ -1,15 +1,15 @@
-<h1>India Kharcha Tracker</h1>
+<h1>{{ title }}</h1>
 <p>India ke saare kharche ek jagah</p>
 
 <div class="summary">
   <div class="card">
     <p class="label">Ho Gaya</p>
-    <p class="amount">Rs 8,916</p>
+    <p class="amount">{{ doneTotal() }}</p>
     <p class="dollars">$96.15</p>
   </div>
   <div class="card">
     <p class="label">Aane Wala</p>
-    <p class="amount">Rs 2,476</p>
+    <p class="amount">{{ comingTotal() }}</p>
     <p class="dollars">$26.70</p>
   </div>
 </div>
