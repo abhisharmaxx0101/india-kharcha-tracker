@@ -54,12 +54,18 @@ export class App {
     if (!this.expenseName() || this.expenseAmount() <= 0) {
       return;
     }
-    this.expenses.update(list => [
-      ...list,
-      { name: this.expenseName(), amount: this.expenseAmount(), status: 'Aane Wala' },
-    ]);
-    this.expenseName.set('');
-    this.expenseAmount.set(0);
+
+    const newExpense = {
+      name: this.expenseName(),
+      amount: this.expenseAmount(),
+      status: 'Aane Wala'
+    };
+
+    this.expenseService.addExpense(newExpense).subscribe(() => {
+      this.loadExpenses();
+      this.expenseName.set('');
+      this.expenseAmount.set(0);
+    });
   }
 
   protected toggleStatus(name: string) {
