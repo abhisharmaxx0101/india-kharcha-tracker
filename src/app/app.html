@@ -1,35 +1,50 @@
-<h1>{{ title }}</h1>
-<p>India ke saare kharche ek jagah</p>
+@if (!unlocked()) {
+  <div class="pin-box">
+    <h1>{{ title }}</h1>
+    <p>PIN डालिए</p>
+    <input type="password" placeholder="PIN" [(ngModel)]="pin" (keyup.enter)="unlock()">
+    <button (click)="unlock()">Kholo</button>
+    @if (pinError()) {
+    <p>{{ pinError() }}</p>
+    }
+  </div>
+} @else {
+  <div class="header">
+    <h1>{{ title }}</h1>
+    <button class="logout" (click)="logout()">Logout</button>
+  </div>
+  <p>India ke saare kharche ek jagah</p>
 
-<div class="summary">
-  <div class="card">
-    <p class="label">Ho Gaya</p>
-    <p class="amount">Rs {{ doneTotal() }}</p>
-    <p class="dollars">${{ doneDollars().toFixed(2) }}</p>
-  </div>
-  <div class="card">
-    <p class="label">Aane Wala</p>
-    <p class="amount">Rs {{ comingTotal() }}</p>
-    <p class="dollars">${{ comingDollars().toFixed(2) }}</p>
-  </div>
-</div>
-<div class="form">
-  <input type="text" placeholder="Kharcha ka naam" [(ngModel)]="expenseName">
-  <input type="number" placeholder="Rakam (Rs)" [(ngModel)]="expenseAmount">
-  <button (click)="addExpense()">Kharcha Jodo</button>
-</div>
-<div class="list">
-  @for (expense of expenses(); track expense.name) {
-  <div class="row">
-    <div>
-      <p class="name">{{ expense.name }}</p>
-      <p class="status">{{ expense.status }}</p>
+  <div class="summary">
+    <div class="card">
+      <p class="label">Ho Gaya</p>
+      <p class="amount">Rs {{ doneTotal() }}</p>
+      <p class="dollars">${{ doneDollars().toFixed(2) }}</p>
     </div>
-    <p class="row-amount">Rs {{ expense.amount }}</p>
-    <button class="toggle" (click)="toggleStatus(expense)">
-      {{ expense.status === 'Ho Gaya' ? 'Aane Wala Karo' : 'Ho Gaya Karo' }}
-    </button>
-    <button class="delete" (click)="deleteExpense(expense.id)">Delete</button>
+    <div class="card">
+      <p class="label">Aane Wala</p>
+      <p class="amount">Rs {{ comingTotal() }}</p>
+      <p class="dollars">${{ comingDollars().toFixed(2) }}</p>
+    </div>
   </div>
-  }
-</div>
+  <div class="form">
+    <input type="text" placeholder="Kharcha ka naam" [(ngModel)]="expenseName">
+    <input type="number" placeholder="Rakam (Rs)" [(ngModel)]="expenseAmount">
+    <button (click)="addExpense()">Kharcha Jodo</button>
+  </div>
+  <div class="list">
+    @for (expense of expenses(); track expense.name) {
+    <div class="row">
+      <div>
+        <p class="name">{{ expense.name }}</p>
+        <p class="status">{{ expense.status }}</p>
+      </div>
+      <p class="row-amount">Rs {{ expense.amount }}</p>
+      <button class="toggle" (click)="toggleStatus(expense)">
+        {{ expense.status === 'Ho Gaya' ? 'Aane Wala Karo' : 'Ho Gaya Karo' }}
+      </button>
+      <button class="delete" (click)="deleteExpense(expense.id)">Delete</button>
+    </div>
+    }
+  </div>
+}

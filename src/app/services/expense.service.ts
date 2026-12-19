@@ -8,19 +8,23 @@ export class ExpenseService {
   private http = inject(HttpClient);
   private apiUrl = 'https://kharcha-backend-4ym2.onrender.com/api/expenses';
 
+  private headers() {
+    return { headers: { 'X-App-Key': localStorage.getItem('appKey') || '' } };
+  }
+
   getExpenses() {
-    return this.http.get<any[]>(this.apiUrl);
+    return this.http.get<any[]>(this.apiUrl, this.headers());
   }
 
   addExpense(expense: any) {
-    return this.http.post<any>(this.apiUrl, expense);
+    return this.http.post<any>(this.apiUrl, expense, this.headers());
   }
 
   deleteExpense(id: number) {
-    return this.http.delete(`${this.apiUrl}/${id}`);
+    return this.http.delete(`${this.apiUrl}/${id}`, this.headers());
   }
 
   updateExpense(id: number, expense: any) {
-    return this.http.put<any>(`${this.apiUrl}/${id}`, expense);
+    return this.http.put<any>(`${this.apiUrl}/${id}`, expense, this.headers());
   }
 }

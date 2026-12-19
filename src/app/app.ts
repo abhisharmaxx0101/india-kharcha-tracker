@@ -17,9 +17,25 @@ export class App {
   }
 
   loadExpenses() {
-    this.expenseService.getExpenses().subscribe((data: any[]) => {
-      this.expenses.set(data);
+    this.expenseService.getExpenses().subscribe({
+      next: (data) => {
+        this.expenses.set(data);
+        this.unlocked.set(true);
+        this.pinError.set('');
+      },
+      error: () => {
+        this.unlocked.set(false);
+        if (this.pin()) {
+          this.pinError.set('PIN galat hai');
+        }
+      }
     });
+  }
+
+  unlock() {
+    localStorage.setItem('appKey', this.pin());
+    this.pinError.set('');
+    this.loadExpenses();
   }
 
   protected readonly doneTotal = computed(() =>
@@ -39,6 +55,9 @@ export class App {
   protected readonly expenseName = signal('');
   protected readonly expenseAmount = signal(0);
   protected readonly expenses = signal<any[]>([]);
+  protected readonly pin = signal('');
+  protected readonly unlocked = signal(false);
+  protected readonly pinError = signal('');
 
   protected addExpense() {
     if (!this.expenseName() || this.expenseAmount() <= 0) {
@@ -62,6 +81,13 @@ export class App {
     this.expenseService.deleteExpense(id).subscribe(() => {
       this.loadExpenses();
     });
+  }
+
+  logout() {
+    localStorage.removeItem('appKey');
+    this.pin.set('');
+    this.expenses.set([]);
+    this.unlocked.set(false);
   }
 
   toggleStatus(expense: any) {
