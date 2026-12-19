@@ -65,13 +65,14 @@ export class App {
     });
   }
 
-  protected toggleStatus(name: string) {
-    this.expenses.update(list =>
-      list.map(e =>
-        e.name === name
-          ? { ...e, status: e.status === 'Ho Gaya' ? 'Aane Wala' : 'Ho Gaya' }
-          : e
-      )
-    );
+  toggleStatus(expense: any) {
+    const updatedExpense = {
+      ...expense,
+      status: expense.status === 'Ho Gaya' ? 'Aane Wala' : 'Ho Gaya'
+    };
+
+    this.expenseService.updateExpense(expense.id, updatedExpense).subscribe(() => {
+      this.loadExpenses();
+    });
   }
 }
