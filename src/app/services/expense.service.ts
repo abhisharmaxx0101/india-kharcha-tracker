@@ -6,7 +6,7 @@ import { HttpClient } from '@angular/common/http';
 })
 export class ExpenseService {
   private http = inject(HttpClient);
-  private apiUrl = 'http://localhost:8080/api/expenses';
+  private apiUrl = 'https://kharcha-backend-4ym2.onrender.com/api/expenses';
 
   getExpenses() {
     return this.http.get<any[]>(this.apiUrl);
