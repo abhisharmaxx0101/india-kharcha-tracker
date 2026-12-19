@@ -1,6 +1,7 @@
-import { Component, signal, computed } from '@angular/core';
+import { Component, signal, computed, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterOutlet } from '@angular/router';
+import { ExpenseService } from './services/expense.service';
 
 @Component({
   selector: 'app-root',
@@ -10,6 +11,18 @@ import { RouterOutlet } from '@angular/router';
 })
 export class App {
   protected readonly title = 'India Kharcha Tracker';
+  private expenseService = inject(ExpenseService);
+
+  constructor() {
+    this.loadExpenses();
+  }
+
+  loadExpenses() {
+    this.expenseService.getExpenses().subscribe((data: any[]) => {
+      this.expenses.set(data);
+    });
+  }
+
   protected readonly doneTotal = computed(() =>
     this.expenses()
       .filter(e => e.status === 'Ho Gaya')
