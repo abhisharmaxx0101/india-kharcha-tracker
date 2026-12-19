@@ -29,7 +29,7 @@
     <button class="toggle" (click)="toggleStatus(expense.name)">
       {{ expense.status === 'Ho Gaya' ? 'Aane Wala Karo' : 'Ho Gaya Karo' }}
     </button>
-    <button class="delete" (click)="deleteExpense(expense.name)">Delete</button>
+    <button class="delete" (click)="deleteExpense(expense.id)">Delete</button>
   </div>
   }
 </div>

@@ -37,18 +37,9 @@ export class App {
 
   protected readonly doneDollars = computed(() => this.doneTotal() / 92.7);
   protected readonly comingDollars = computed(() => this.comingTotal() / 92.7);
-
-  protected deleteExpense(name: string) {
-    this.expenses.update(list => list.filter(e => e.name !== name));
-  }
-
   protected readonly expenseName = signal('');
   protected readonly expenseAmount = signal(0);
-
-  protected readonly expenses = signal([
-    { name: 'Sunglasses organizer', amount: 187, status: 'Ho Gaya' },
-    { name: 'Shoe rack', amount: 297, status: 'Aane Wala' },
-  ]);
+  protected readonly expenses = signal<any[]>([]);
 
   protected addExpense() {
     if (!this.expenseName() || this.expenseAmount() <= 0) {
@@ -65,6 +56,12 @@ export class App {
       this.loadExpenses();
       this.expenseName.set('');
       this.expenseAmount.set(0);
+    });
+  }
+
+  deleteExpense(id: number) {
+    this.expenseService.deleteExpense(id).subscribe(() => {
+      this.loadExpenses();
     });
   }
 

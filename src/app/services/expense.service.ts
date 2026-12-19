@@ -15,4 +15,8 @@ export class ExpenseService {
   addExpense(expense: any) {
     return this.http.post<any>(this.apiUrl, expense);
   }
+
+  deleteExpense(id: number) {
+    return this.http.delete(`${this.apiUrl}/${id}`);
+  }
 }
