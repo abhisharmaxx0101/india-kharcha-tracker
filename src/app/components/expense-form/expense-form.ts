@@ -46,7 +46,9 @@ export class ExpenseForm {
       const text = event.results[0][0].transcript;
       this.voiceText.set(text);
       this.voiceExpense.set(parseVoiceExpense(text));
-      recognition.stop();
+      if (event.results[0].isFinal) {
+        recognition.stop();
+      }
     };
 
     recognition.start();
