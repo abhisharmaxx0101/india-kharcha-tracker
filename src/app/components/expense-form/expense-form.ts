@@ -29,8 +29,8 @@ export class ExpenseForm {
     }
 
     const recognition = new SpeechRecognition();
-    recognition.lang = 'hi-IN';
-    recognition.interimResults = false;
+    recognition.lang = 'en-IN';
+    recognition.interimResults = true;
 
     recognition.onstart = () => this.listening.set(true);
     recognition.onend = () => this.listening.set(false);

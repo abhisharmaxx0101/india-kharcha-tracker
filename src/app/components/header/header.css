@@ -106,7 +106,11 @@
 
   .logout {
     flex-shrink: 0;
-    padding: 7px 10px;
-    font-size: 13px;
+    padding: 9px;
+    font-size: 0;
+  }
+
+  .logout .material-symbols-rounded {
+    font-size: 20px;
   }
 }
