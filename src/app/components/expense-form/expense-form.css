@@ -94,3 +94,61 @@
 .form-actions > button:first-child {
   flex: 1;
 }
+
+.voice-card {
+  margin-top: 16px;
+  padding: 16px;
+  background: white;
+  border: 1px solid #dbeafe;
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+}
+
+.voice-card-text {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+
+.voice-card-name {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.voice-card-amount {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.voice-card-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.voice-save,
+.voice-cancel {
+  flex: 1;
+  padding: 12px;
+  border-radius: 12px;
+  font-family: Arial, sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.voice-save {
+  border: none;
+  background: #16a34a;
+  color: white;
+}
+
+.voice-cancel {
+  border: 1px solid #fecaca;
+  background: #fff1f2;
+  color: #dc2626;
+}

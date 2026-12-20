@@ -45,6 +45,22 @@ export class ExpenseForm {
     recognition.start();
   }
 
+  saveVoice() {
+    const expense = this.voiceExpense();
+    if (!expense) {
+      return;
+    }
+
+    this.expenseAdded.emit(expense);
+    this.voiceExpense.set(null);
+    this.voiceText.set('');
+  }
+
+  cancelVoice() {
+    this.voiceExpense.set(null);
+    this.voiceText.set('');
+  }
+
   submit() {
     const amount = this.expenseAmount();
     if (!this.expenseName().trim() || !amount || amount <= 0) {

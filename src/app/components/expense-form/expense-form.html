@@ -40,7 +40,26 @@
 }
 
 @if (voiceExpense(); as expense) {
-<p class="voice-note">
-  Samjha: {{ expense.name }}, Rs {{ expense.amount }}
-</p>
+<div class="voice-card">
+  <div class="voice-card-text">
+    <p class="voice-card-name">{{ expense.name }}</p>
+    <p class="voice-card-amount">Rs {{ expense.amount }}</p>
+  </div>
+
+  <div class="voice-card-actions">
+    <button
+      type="button"
+      class="voice-save"
+      (click)="saveVoice()">
+      Save
+    </button>
+
+    <button
+      type="button"
+      class="voice-cancel"
+      (click)="cancelVoice()">
+      Cancel
+    </button>
+  </div>
+</div>
 }
