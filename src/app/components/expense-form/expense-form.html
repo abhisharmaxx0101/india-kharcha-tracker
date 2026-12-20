@@ -1,5 +1,15 @@
 <div class="form">
-  <input type="text" placeholder="Kharcha ka naam" [(ngModel)]="expenseName" (keyup.enter)="submit()">
-  <input type="number" placeholder="Rakam (Rs)" [(ngModel)]="expenseAmount" (keyup.enter)="submit()">
-  <button (click)="submit()">Kharcha Jodo</button>
+  <label class="field">
+    <span class="material-symbols-rounded">receipt_long</span>
+    <input type="text" placeholder="Kharcha ka naam" [(ngModel)]="expenseName" (keyup.enter)="submit()">
+  </label>
+
+  <label class="field">
+    <span class="material-symbols-rounded">currency_rupee</span>
+    <input type="number" placeholder="Rakam (Rs)" [(ngModel)]="expenseAmount" (keyup.enter)="submit()">
+  </label>
+
+  <button (click)="submit()">
+    <span class="material-symbols-rounded">add_circle</span> Kharcha Jodo
+  </button>
 </div>
