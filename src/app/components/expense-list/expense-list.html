@@ -1,21 +1,36 @@
 <div class="list">
-  <input class="search" type="text" placeholder="Kharcha khojiye" [(ngModel)]="searchText">
+  <label class="search-box">
+    <span class="material-symbols-rounded">search</span>
+    <input type="text" placeholder="Kharcha khojiye" [(ngModel)]="searchText">
+  </label>
+
   @for (expense of filteredExpenses(); track expense.id) {
   <div class="row">
-    <div>
+    <span class="item-icon material-symbols-rounded">{{ iconFor(expense.name) }}</span>
+
+    <div class="details">
       <p class="name">{{ expense.name }}</p>
-      <p class="status" [class.done]="expense.status === 'Ho Gaya'" [class.coming]="expense.status === 'Aane Wala'">{{ expense.status }}</p>
+      <p class="status" [class.done]="expense.status === 'Ho Gaya'" [class.coming]="expense.status === 'Aane Wala'">
+        {{ expense.status }}
+      </p>
       @if (expense.createdAt) {
       <p class="date">{{ expense.createdAt | date:'d MMM y, h:mm a' }}</p>
       }
     </div>
+
     <p class="row-amount">Rs {{ expense.amount | number:'1.0-0' }}</p>
-    <button class="toggle" (click)="toggleClicked.emit(expense)">
-      {{ expense.status === 'Ho Gaya' ? 'Aane Wala Karo' : 'Ho Gaya Karo' }}
-    </button>
-    <button class="delete" (click)="deleteClicked.emit(expense.id)">Delete</button>
+
+    <div class="actions">
+      <button class="toggle" (click)="toggleClicked.emit(expense)">
+        {{ expense.status === 'Ho Gaya' ? 'Aane Wala Karo' : 'Ho Gaya Karo' }}
+      </button>
+      <button class="delete" (click)="deleteClicked.emit(expense.id)">
+        <span class="material-symbols-rounded">delete</span> Delete
+      </button>
+    </div>
   </div>
   }
+
   @if (filteredExpenses().length === 0) {
   <p class="empty">Koi kharcha nahi mila</p>
   }

@@ -2,6 +2,7 @@ import { Component, computed, input, output, signal } from '@angular/core';
 import { DatePipe, DecimalPipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Expense } from '../../models/expense';
+import { iconForExpense } from '../../utils/expense-icons';
 
 @Component({
   imports: [DecimalPipe, FormsModule, DatePipe],
@@ -28,4 +29,5 @@ export class ExpenseList {
       expense.status.toLowerCase().includes(text)
     );
   });
+  iconFor = iconForExpense;
 }
