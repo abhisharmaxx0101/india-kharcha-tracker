@@ -4,11 +4,13 @@ import { ExpenseService } from './services/expense.service';
 import { DecimalPipe } from '@angular/common';
 import { Header } from './components/header/header';
 import { Summary } from './components/summary/summary';
+import { ExpenseList } from './components/expense-list/expense-list';
+import { Expense } from './models/expense';
 import { ExpenseForm } from './components/expense-form/expense-form';
 
 @Component({
   selector: 'app-root',
-  imports: [FormsModule, DecimalPipe, Header, Summary, ExpenseForm],
+  imports: [FormsModule, DecimalPipe, Header, Summary, ExpenseForm, ExpenseList],
   templateUrl: './app.html',
   styleUrl: './app.css'
 })
@@ -56,7 +58,7 @@ export class App {
 
   protected readonly doneDollars = computed(() => this.doneTotal() / 92.7);
   protected readonly comingDollars = computed(() => this.comingTotal() / 92.7);
-  protected readonly expenses = signal<any[]>([]);
+  protected readonly expenses = signal<Expense[]>([]);
   protected readonly pin = signal('');
   protected readonly unlocked = signal(false);
   protected readonly pinError = signal('');
@@ -86,7 +88,7 @@ export class App {
     this.unlocked.set(false);
   }
 
-  toggleStatus(expense: any) {
+  toggleStatus(expense: Expense) {
     const updatedExpense = {
       ...expense,
       status: expense.status === 'Ho Gaya' ? 'Aane Wala' : 'Ho Gaya'

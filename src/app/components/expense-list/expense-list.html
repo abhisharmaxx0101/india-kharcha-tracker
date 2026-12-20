@@ -1,0 +1,15 @@
+<div class="list">
+  @for (expense of expenses(); track expense.id) {
+  <div class="row">
+    <div>
+      <p class="name">{{ expense.name }}</p>
+      <p class="status" [class.done]="expense.status === 'Ho Gaya'" [class.coming]="expense.status === 'Aane Wala'">{{ expense.status }}</p>
+    </div>
+    <p class="row-amount">Rs {{ expense.amount | number:'1.0-0' }}</p>
+    <button class="toggle" (click)="toggleClicked.emit(expense)">
+      {{ expense.status === 'Ho Gaya' ? 'Aane Wala Karo' : 'Ho Gaya Karo' }}
+    </button>
+    <button class="delete" (click)="deleteClicked.emit(expense.id)">Delete</button>
+  </div>
+  }
+</div>

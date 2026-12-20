@@ -17,19 +17,9 @@
     [comingDollars]="comingDollars()">
   </app-summary>
   <app-expense-form (expenseAdded)="addExpense($event)"></app-expense-form>
-  <div class="list">
-    @for (expense of expenses(); track expense.name) {
-    <div class="row">
-      <div>
-        <p class="name">{{ expense.name }}</p>
-        <p class="status" [class.done]="expense.status === 'Ho Gaya'" [class.coming]="expense.status === 'Aane Wala'">{{ expense.status }}</p>
-      </div>
-      <p class="row-amount">Rs {{ expense.amount | number:'1.0-0' }}</p>
-      <button class="toggle" (click)="toggleStatus(expense)">
-        {{ expense.status === 'Ho Gaya' ? 'Aane Wala Karo' : 'Ho Gaya Karo' }}
-      </button>
-      <button class="delete" (click)="deleteExpense(expense.id)">Delete</button>
-    </div>
-    }
-  </div>
+  <app-expense-list
+    [expenses]="expenses()"
+    (deleteClicked)="deleteExpense($event)"
+    (toggleClicked)="toggleStatus($event)">
+  </app-expense-list>
 }
