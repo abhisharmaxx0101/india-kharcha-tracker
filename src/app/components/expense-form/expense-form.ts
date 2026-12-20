@@ -9,21 +9,22 @@ import { FormsModule } from '@angular/forms';
 })
 export class ExpenseForm {
   expenseName = signal('');
-  expenseAmount = signal(0);
+  expenseAmount = signal<number | null>(null);
 
   expenseAdded = output<{ name: string; amount: number }>();
 
   submit() {
-    if (!this.expenseName().trim() || this.expenseAmount() <= 0) {
+    const amount = this.expenseAmount();
+    if (!this.expenseName().trim() || !amount || amount <= 0) {
       return;
     }
 
     this.expenseAdded.emit({
       name: this.expenseName().trim(),
-      amount: this.expenseAmount(),
+      amount: amount,
     });
 
     this.expenseName.set('');
-    this.expenseAmount.set(0);
+    this.expenseAmount.set(null);
   }
 }
