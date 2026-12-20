@@ -5,6 +5,9 @@
     <div>
       <p class="name">{{ expense.name }}</p>
       <p class="status" [class.done]="expense.status === 'Ho Gaya'" [class.coming]="expense.status === 'Aane Wala'">{{ expense.status }}</p>
+      @if (expense.createdAt) {
+      <p class="date">{{ expense.createdAt | date:'d MMM y, h:mm a' }}</p>
+      }
     </div>
     <p class="row-amount">Rs {{ expense.amount | number:'1.0-0' }}</p>
     <button class="toggle" (click)="toggleClicked.emit(expense)">

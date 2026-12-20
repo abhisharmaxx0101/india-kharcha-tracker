@@ -1,10 +1,10 @@
 import { Component, computed, input, output, signal } from '@angular/core';
-import { DecimalPipe } from '@angular/common';
+import { DatePipe, DecimalPipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Expense } from '../../models/expense';
 
 @Component({
-  imports: [DecimalPipe, FormsModule],
+  imports: [DecimalPipe, FormsModule, DatePipe],
   selector: 'app-expense-list',
   styleUrl: './expense-list.css',
   templateUrl: './expense-list.html',

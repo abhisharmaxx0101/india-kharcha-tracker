@@ -3,4 +3,5 @@ export interface Expense {
   name: string;
   amount: number;
   status: string;
+  createdAt: string | null;
 }
