@@ -2,10 +2,11 @@ import { Component, signal, computed, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ExpenseService } from './services/expense.service';
 import { DecimalPipe } from '@angular/common';
+import { Header } from './components/header/header';
 
 @Component({
   selector: 'app-root',
-  imports: [FormsModule, DecimalPipe],
+  imports: [FormsModule, DecimalPipe, Header],
   templateUrl: './app.html',
   styleUrl: './app.css'
 })

@@ -9,13 +9,7 @@
     }
   </div>
 } @else {
-  <div class="hero">
-    <div class="header">
-      <h1>{{ title }}</h1>
-      <button class="logout" (click)="logout()">Logout</button>
-    </div>
-    <p class="subtitle">India ke saare kharche ek jagah</p>
-  </div>
+  <app-header [title]="title" (logoutClicked)="logout()"></app-header>
   <div class="summary">
     <div class="card">
       <p class="label"><span class="summary-icon done-icon">✓</span> Ho Gaya</p>
