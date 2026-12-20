@@ -1,6 +1,8 @@
 # India Kharcha Tracker
 
-An Angular app to track expenses during my stay in India.
+A full stack expense tracker I built and use daily during my stay in India.
+
+Live app: https://india-kharcha-tracker.onrender.com
 
 ## Why I built this
 
@@ -11,18 +13,27 @@ the total. This app keeps the list and shows both totals.
 ## What it does
 
 - Add an expense with name and amount
-- Show the list of expenses
-- Mark an expense as done or coming
+- Mark an expense as Ho Gaya (done) or Aane Wala (coming)
 - Delete an expense
+- Search expenses by name, amount or status
 - Show totals in rupees and dollars
+- Private PIN lock, checked by the backend on every request
+- Responsive design for phone and laptop
 
-## Built with
+## How it is built
 
-- Angular 22
-- TypeScript
-- Signals for state
+- Angular 22 frontend, split into components: header, summary,
+  expense form and expense list
+- Signals for state, computed for totals and search filtering
+- ExpenseService for all API calls
+- Java 17 and Spring Boot REST API
+- PostgreSQL database on Neon
+- Deployed on Render, frontend as a static site and backend
+  as a Docker web service
 
-## Run it
+Backend code: https://github.com/abhisharmaxx0101/kharcha-backend
+
+## Run it locally
 
 npm install
 ng serve
