@@ -1,0 +1,42 @@
+:host {
+  display: block;
+  font-family: Arial, sans-serif;
+}
+
+.form {
+  display: flex;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.form input {
+  flex: 1;
+  padding: 12px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 16px;
+  font-family: Arial, sans-serif;
+  box-sizing: border-box;
+}
+
+.form button {
+  padding: 12px 20px;
+  background: #1a56db;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-family: Arial, sans-serif;
+  cursor: pointer;
+}
+
+@media (max-width: 600px) {
+  .form {
+    flex-direction: column;
+  }
+
+  .form input,
+  .form button {
+    width: 100%;
+  }
+}

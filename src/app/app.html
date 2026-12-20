@@ -16,11 +16,7 @@
     [comingTotal]="comingTotal()"
     [comingDollars]="comingDollars()">
   </app-summary>
-  <div class="form">
-    <input type="text" placeholder="Kharcha ka naam" [(ngModel)]="expenseName">
-    <input type="number" placeholder="Rakam (Rs)" [(ngModel)]="expenseAmount">
-    <button (click)="addExpense()">Kharcha Jodo</button>
-  </div>
+  <app-expense-form (expenseAdded)="addExpense($event)"></app-expense-form>
   <div class="list">
     @for (expense of expenses(); track expense.name) {
     <div class="row">

@@ -1,0 +1,5 @@
+<div class="form">
+  <input type="text" placeholder="Kharcha ka naam" [(ngModel)]="expenseName" (keyup.enter)="submit()">
+  <input type="number" placeholder="Rakam (Rs)" [(ngModel)]="expenseAmount" (keyup.enter)="submit()">
+  <button (click)="submit()">Kharcha Jodo</button>
+</div>
