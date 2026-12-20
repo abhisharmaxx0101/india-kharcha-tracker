@@ -17,11 +17,14 @@ export class ExpenseForm {
   listening = signal(false);
   voiceText = signal('');
   voiceExpense = signal<{ name: string; amount: number } | null>(null);
+  private recognition: any = null;
 
   startVoice() {
     const SpeechRecognition =
       (window as any).SpeechRecognition ||
       (window as any).webkitSpeechRecognition;
+
+    this.recognition = recognition;
 
     if (!SpeechRecognition) {
       this.voiceText.set('Is browser mein voice nahi chalega');
@@ -43,12 +46,14 @@ export class ExpenseForm {
       const text = event.results[0][0].transcript;
       this.voiceText.set(text);
       this.voiceExpense.set(parseVoiceExpense(text));
+      recognition.stop();
     };
 
     recognition.start();
   }
 
   saveVoice() {
+    this.recognition?.stop();
     const expense = this.voiceExpense();
     if (!expense) {
       return;
@@ -60,6 +65,7 @@ export class ExpenseForm {
   }
 
   cancelVoice() {
+    this.recognition?.stop();
     this.voiceExpense.set(null);
     this.voiceText.set('');
   }
