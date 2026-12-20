@@ -1,0 +1,89 @@
+:host {
+  display: block;
+  font-family: Arial, sans-serif;
+}
+
+.summary {
+  display: flex;
+  gap: 16px;
+  margin-top: -28px;
+  padding: 0 12px;
+  position: relative;
+}
+
+.card {
+  flex: 1;
+  border: 1px solid #ddd;
+  border-radius: 12px;
+  padding: 20px;
+  background: white;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+}
+
+.label {
+  color: #666;
+  margin: 0;
+}
+
+.amount {
+  font-size: 32px;
+  font-weight: bold;
+  color: #111;
+  margin: 8px 0 4px;
+}
+
+.dollars {
+  color: #888;
+  margin: 0;
+}
+
+.summary-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  font-size: 14px;
+  font-weight: 700;
+  margin-right: 6px;
+  vertical-align: middle;
+}
+
+.done-icon {
+  background: #e7f6ee;
+  color: #16a34a;
+}
+
+.coming-icon {
+  background: #fff3e0;
+  color: #ea580c;
+}
+
+@media (max-width: 600px) {
+  .summary {
+    gap: 8px;
+    padding: 0 4px;
+  }
+
+  .card {
+    padding: 12px;
+  }
+
+  .label {
+    font-size: 14px;
+    white-space: nowrap;
+  }
+
+  .summary-icon {
+    width: 20px;
+    height: 20px;
+    font-size: 12px;
+    margin-right: 4px;
+  }
+
+  .amount {
+    font-size: 20px;
+    white-space: nowrap;
+  }
+}

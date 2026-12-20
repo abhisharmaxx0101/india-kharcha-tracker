@@ -3,10 +3,11 @@ import { FormsModule } from '@angular/forms';
 import { ExpenseService } from './services/expense.service';
 import { DecimalPipe } from '@angular/common';
 import { Header } from './components/header/header';
+import { Summary } from './components/summary/summary';
 
 @Component({
   selector: 'app-root',
-  imports: [FormsModule, DecimalPipe, Header],
+  imports: [FormsModule, DecimalPipe, Header, Summary],
   templateUrl: './app.html',
   styleUrl: './app.css'
 })
