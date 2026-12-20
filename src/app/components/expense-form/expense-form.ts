@@ -1,5 +1,6 @@
 import { Component, output, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { parseVoiceExpense } from '../../utils/voice-parse';
 
 @Component({
   imports: [FormsModule],
@@ -15,6 +16,7 @@ export class ExpenseForm {
 
   listening = signal(false);
   voiceText = signal('');
+  voiceExpense = signal<{ name: string; amount: number } | null>(null);
 
   startVoice() {
     const SpeechRecognition =
@@ -37,6 +39,7 @@ export class ExpenseForm {
     recognition.onresult = (event: any) => {
       const text = event.results[0][0].transcript;
       this.voiceText.set(text);
+      this.voiceExpense.set(parseVoiceExpense(text));
     };
 
     recognition.start();

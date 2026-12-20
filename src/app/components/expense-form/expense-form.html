@@ -1,12 +1,20 @@
 <div class="form">
   <label class="field">
     <span class="material-symbols-rounded">receipt_long</span>
-    <input type="text" placeholder="Kharcha ka naam" [(ngModel)]="expenseName" (keyup.enter)="submit()">
+    <input
+      type="text"
+      placeholder="Kharcha ka naam"
+      [(ngModel)]="expenseName"
+      (keyup.enter)="submit()">
   </label>
 
   <label class="field">
     <span class="material-symbols-rounded">currency_rupee</span>
-    <input type="number" placeholder="Rakam (Rs)" [(ngModel)]="expenseAmount" (keyup.enter)="submit()">
+    <input
+      type="number"
+      placeholder="Rakam (Rs)"
+      [(ngModel)]="expenseAmount"
+      (keyup.enter)="submit()">
   </label>
 
   <div class="form-actions">
@@ -14,13 +22,25 @@
       <span class="material-symbols-rounded">add_circle</span>
       Kharcha Jodo
     </button>
-    <button type="button" class="mic" [class.listening]="listening()" (click)="startVoice()">
+
+    <button
+      type="button"
+      class="mic"
+      [class.listening]="listening()"
+      (click)="startVoice()">
       <span class="material-symbols-rounded">mic</span>
     </button>
   </div>
 </div>
+
 @if (listening()) {
 <p class="voice-note">Sun raha hai, boliye...</p>
 } @else if (voiceText()) {
 <p class="voice-note">Aapne kaha: {{ voiceText() }}</p>
+}
+
+@if (voiceExpense(); as expense) {
+<p class="voice-note">
+  Samjha: {{ expense.name }}, Rs {{ expense.amount }}
+</p>
 }
