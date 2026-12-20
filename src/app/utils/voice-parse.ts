@@ -8,7 +8,7 @@ export function parseVoiceExpense(text: string): { name: string; amount: number 
 
   const name = text
     .replace(match[0], '')
-    .replace(/रुपए|रुपया|रुपये|rs|rupees/gi, '')
+    .replace(/रुपए|रुपया|रुपये|rs|rupees|₹/gi, '')
     .trim();
 
   if (!name || amount <= 0) {

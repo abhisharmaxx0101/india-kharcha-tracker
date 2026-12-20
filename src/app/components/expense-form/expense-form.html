@@ -32,13 +32,9 @@
     </button>
   </div>
 </div>
-
 @if (listening()) {
 <p class="voice-note">Sun raha hai, boliye...</p>
-} @else if (voiceText()) {
-<p class="voice-note">Aapne kaha: {{ voiceText() }}</p>
 }
-
 @if (voiceExpense(); as expense) {
 <div class="voice-card">
   <div class="voice-card-text">
