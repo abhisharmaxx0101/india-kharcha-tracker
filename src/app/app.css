@@ -382,3 +382,43 @@ p {
     padding: 16px;
   }
 }
+
+@media (max-width: 600px) {
+  .hero {
+    padding: 20px 16px 40px;
+  }
+
+  .header h1 {
+    font-size: 20px;
+  }
+
+  .subtitle {
+    font-size: 14px;
+  }
+
+  .summary {
+    gap: 8px;
+    padding: 0 4px;
+  }
+
+  .card {
+    padding: 12px;
+  }
+
+  .label {
+    font-size: 14px;
+    white-space: nowrap;
+  }
+
+  .summary-icon {
+    width: 20px;
+    height: 20px;
+    font-size: 12px;
+    margin-right: 4px;
+  }
+
+  .amount {
+    font-size: 20px;
+    white-space: nowrap;
+  }
+}
