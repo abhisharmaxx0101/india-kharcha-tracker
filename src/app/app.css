@@ -354,3 +354,31 @@ p {
   background: #fff3e0;
   color: #ea580c;
 }
+
+:host {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.summary,
+.form,
+.list {
+  max-width: 900px;
+}
+
+:host {
+  max-width: none;
+  padding: 24px 40px;
+}
+
+.summary,
+.form,
+.list {
+  max-width: none;
+}
+
+@media (max-width: 600px) {
+  :host {
+    padding: 16px;
+  }
+}

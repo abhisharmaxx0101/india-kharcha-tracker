@@ -9,7 +9,7 @@ export class ExpenseService {
   private apiUrl = 'https://kharcha-backend-4ym2.onrender.com/api/expenses';
 
   private headers() {
-    return { headers: { 'X-App-Key': localStorage.getItem('appKey') || '' } };
+    return { headers: { 'X-App-Key': sessionStorage.getItem('appKey') || '' } };
   }
 
   getExpenses() {

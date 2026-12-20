@@ -34,7 +34,7 @@ export class App {
   }
 
   unlock() {
-    localStorage.setItem('appKey', this.pin());
+    sessionStorage.setItem('appKey', this.pin());
     this.pinError.set('');
     this.loadExpenses();
   }
@@ -85,7 +85,7 @@ export class App {
   }
 
   logout() {
-    localStorage.removeItem('appKey');
+    sessionStorage.removeItem('appKey');
     this.pin.set('');
     this.expenses.set([]);
     this.unlocked.set(false);
