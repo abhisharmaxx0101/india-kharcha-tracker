@@ -18,12 +18,12 @@
   </div>
   <div class="summary">
     <div class="card">
-      <p class="label">Ho Gaya</p>
+      <p class="label"><span class="summary-icon done-icon">✓</span> Ho Gaya</p>
       <p class="amount">Rs {{ doneTotal() | number:'1.0-0' }}</p>
       <p class="dollars">${{ doneDollars().toFixed(2) }}</p>
     </div>
     <div class="card">
-      <p class="label">Aane Wala</p>
+      <p class="label"><span class="summary-icon coming-icon">◷</span> Aane Wala</p>
       <p class="amount">Rs {{ comingTotal() | number:'1.0-0' }}</p>
       <p class="dollars">${{ comingDollars().toFixed(2) }}</p>
     </div>
@@ -38,7 +38,7 @@
     <div class="row">
       <div>
         <p class="name">{{ expense.name }}</p>
-        <p class="status">{{ expense.status }}</p>
+        <p class="status" [class.done]="expense.status === 'Ho Gaya'" [class.coming]="expense.status === 'Aane Wala'">{{ expense.status }}</p>
       </div>
       <p class="row-amount">Rs {{ expense.amount | number:'1.0-0' }}</p>
       <button class="toggle" (click)="toggleStatus(expense)">
