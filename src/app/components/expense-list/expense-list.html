@@ -1,5 +1,6 @@
 <div class="list">
-  @for (expense of expenses(); track expense.id) {
+  <input class="search" type="text" placeholder="Kharcha khojiye" [(ngModel)]="searchText">
+  @for (expense of filteredExpenses(); track expense.id) {
   <div class="row">
     <div>
       <p class="name">{{ expense.name }}</p>
@@ -11,5 +12,8 @@
     </button>
     <button class="delete" (click)="deleteClicked.emit(expense.id)">Delete</button>
   </div>
+  }
+  @if (filteredExpenses().length === 0) {
+  <p class="empty">Koi kharcha nahi mila</p>
   }
 </div>

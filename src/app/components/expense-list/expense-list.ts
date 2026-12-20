@@ -1,9 +1,10 @@
-import { Component, input, output } from '@angular/core';
+import { Component, computed, input, output, signal } from '@angular/core';
 import { DecimalPipe } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { Expense } from '../../models/expense';
 
 @Component({
-  imports: [DecimalPipe],
+  imports: [DecimalPipe, FormsModule],
   selector: 'app-expense-list',
   styleUrl: './expense-list.css',
   templateUrl: './expense-list.html',
@@ -13,4 +14,18 @@ export class ExpenseList {
 
   deleteClicked = output<number>();
   toggleClicked = output<Expense>();
+
+  searchText = signal('');
+
+  filteredExpenses = computed(() => {
+    const text = this.searchText().trim().toLowerCase();
+    if (!text) {
+      return this.expenses();
+    }
+    return this.expenses().filter(expense =>
+      expense.name.toLowerCase().includes(text) ||
+      String(expense.amount).includes(text) ||
+      expense.status.toLowerCase().includes(text)
+    );
+  });
 }
