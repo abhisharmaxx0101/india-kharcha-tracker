@@ -193,3 +193,51 @@ p {
 .logout {
   margin: 0;
 }
+
+@media (max-width: 600px) {
+  :host {
+    padding: 16px;
+  }
+
+  .header h1 {
+    font-size: 24px;
+  }
+
+  .summary {
+    gap: 12px;
+  }
+
+  .card {
+    padding: 14px;
+  }
+
+  .amount {
+    font-size: 24px;
+  }
+
+  .form {
+    flex-direction: column;
+  }
+
+  .form input,
+  .form button {
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .row {
+    grid-template-columns: 1fr auto;
+    gap: 10px 12px;
+  }
+
+  .toggle,
+  .delete {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .pin-box {
+    margin: 40px auto;
+    padding: 24px;
+  }
+}
