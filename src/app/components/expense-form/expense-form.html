@@ -9,7 +9,18 @@
     <input type="number" placeholder="Rakam (Rs)" [(ngModel)]="expenseAmount" (keyup.enter)="submit()">
   </label>
 
-  <button (click)="submit()">
-    <span class="material-symbols-rounded">add_circle</span> Kharcha Jodo
-  </button>
+  <div class="form-actions">
+    <button type="button" (click)="submit()">
+      <span class="material-symbols-rounded">add_circle</span>
+      Kharcha Jodo
+    </button>
+    <button type="button" class="mic" [class.listening]="listening()" (click)="startVoice()">
+      <span class="material-symbols-rounded">mic</span>
+    </button>
+  </div>
 </div>
+@if (listening()) {
+<p class="voice-note">Sun raha hai, boliye...</p>
+} @else if (voiceText()) {
+<p class="voice-note">Aapne kaha: {{ voiceText() }}</p>
+}

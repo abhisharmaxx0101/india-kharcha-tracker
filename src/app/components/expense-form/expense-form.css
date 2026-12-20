@@ -61,3 +61,36 @@
     padding: 14px 22px;
   }
 }
+.form button.mic {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  border: 1px solid #dbeafe;
+  border-radius: 12px;
+  background: white;
+  color: #1a56db;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.form button.mic.listening {
+  background: #fee2e2;
+  color: #dc2626;
+  border-color: #fecaca;
+}
+
+.voice-note {
+  margin: 12px 0 0;
+  color: #475569;
+  font-size: 15px;
+}
+
+.form-actions {
+  display: flex;
+  gap: 12px;
+}
+
+.form-actions > button:first-child {
+  flex: 1;
+}
