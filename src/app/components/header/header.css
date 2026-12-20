@@ -81,3 +81,32 @@
 .brand h1 {
   margin: 0;
 }
+
+@media (max-width: 600px) {
+  .brand {
+    min-width: 0;
+  }
+
+  .brand h1 {
+    font-size: 19px;
+    line-height: 1.2;
+    white-space: nowrap;
+  }
+
+  .subtitle {
+    font-size: 13px;
+    white-space: nowrap;
+  }
+
+  .logo {
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+  }
+
+  .logout {
+    flex-shrink: 0;
+    padding: 7px 10px;
+    font-size: 13px;
+  }
+}

@@ -34,7 +34,10 @@ export class ExpenseForm {
 
     recognition.onstart = () => this.listening.set(true);
     recognition.onend = () => this.listening.set(false);
-    recognition.onerror = () => this.listening.set(false);
+    recognition.onerror = (event: any) => {
+      this.listening.set(false);
+      this.voiceText.set('Error: ' + event.error);
+    };
 
     recognition.onresult = (event: any) => {
       const text = event.results[0][0].transcript;
