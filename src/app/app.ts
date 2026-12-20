@@ -22,19 +22,22 @@ export class App {
     this.loadExpenses();
   }
 
-  loadExpenses() {
+  protected loadExpenses() {
+    this.loading.set(true);
     this.expenseService.getExpenses().subscribe({
       next: (data) => {
         this.expenses.set(data);
         this.unlocked.set(true);
         this.pinError.set('');
+        this.loading.set(false);
       },
       error: () => {
         this.unlocked.set(false);
+        this.loading.set(false);
         if (this.pin()) {
           this.pinError.set('PIN galat hai');
         }
-      }
+      },
     });
   }
 
@@ -62,6 +65,7 @@ export class App {
   protected readonly pin = signal('');
   protected readonly unlocked = signal(false);
   protected readonly pinError = signal('');
+  protected readonly loading = signal(false);
 
   protected addExpense(data: { name: string; amount: number }) {
     const newExpense = {

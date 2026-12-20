@@ -3,7 +3,13 @@
     <h1>{{ title }}</h1>
     <p>PIN डालिए</p>
     <input type="password" placeholder="PIN" [(ngModel)]="pin" (keyup.enter)="unlock()">
-    <button (click)="unlock()">Kholo</button>
+    <button (click)="unlock()" [disabled]="loading()">
+      @if (loading()) {
+      <span class="spinner"></span> Khul raha hai...
+      } @else {
+      Kholo
+      }
+    </button>
     @if (pinError()) {
     <p>{{ pinError() }}</p>
     }
