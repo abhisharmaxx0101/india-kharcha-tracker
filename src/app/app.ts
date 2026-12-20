@@ -1,7 +1,6 @@
 import { Component, signal, computed, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ExpenseService } from './services/expense.service';
-import { DecimalPipe } from '@angular/common';
 import { Header } from './components/header/header';
 import { Summary } from './components/summary/summary';
 import { ExpenseList } from './components/expense-list/expense-list';
@@ -10,7 +9,7 @@ import { ExpenseForm } from './components/expense-form/expense-form';
 
 @Component({
   selector: 'app-root',
-  imports: [FormsModule, DecimalPipe, Header, Summary, ExpenseForm, ExpenseList],
+  imports: [FormsModule, Header, Summary, ExpenseForm, ExpenseList],
   templateUrl: './app.html',
   styleUrl: './app.css'
 })
