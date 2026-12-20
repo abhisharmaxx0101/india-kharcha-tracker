@@ -24,16 +24,16 @@ export class ExpenseForm {
       (window as any).SpeechRecognition ||
       (window as any).webkitSpeechRecognition;
 
-    this.recognition = recognition;
-
     if (!SpeechRecognition) {
       this.voiceText.set('Is browser mein voice nahi chalega');
       return;
     }
 
     const recognition = new SpeechRecognition();
+    this.recognition = recognition;
     recognition.lang = 'en-IN';
     recognition.interimResults = true;
+
 
     recognition.onstart = () => this.listening.set(true);
     recognition.onend = () => this.listening.set(false);
