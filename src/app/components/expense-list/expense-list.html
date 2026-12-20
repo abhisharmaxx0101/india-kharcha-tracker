@@ -2,8 +2,12 @@
   <label class="search-box">
     <span class="material-symbols-rounded">search</span>
     <input type="text" placeholder="Kharcha khojiye" [(ngModel)]="searchText">
+    @if (searchText()) {
+    <button type="button" class="clear-search" (click)="searchText.set('')">
+      <span class="material-symbols-rounded">close</span>
+    </button>
+    }
   </label>
-
   @for (expense of filteredExpenses(); track expense.id) {
   <div class="row">
     <span class="item-icon material-symbols-rounded">{{ iconFor(expense.name) }}</span>
